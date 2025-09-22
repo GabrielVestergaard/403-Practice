@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie Rating</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: #f3f4f6;
+    }
+    .container {
+      max-width: 450px;
+      width: 100%;
+      background: #1a1a1a;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      padding: 25px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: orange;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #ddd;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #444;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #111;
+      color: #fff;
+    }
+    input:focus {
+      border-color: orange;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 12px;
+      font-size: 16px;
+      background: orange;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #ff8c00;
+    }
+    .card {
+      margin-top: 20px;
+      text-align: center;
+    }
+    .card img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .rating-symbols {
+      font-size: 28px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Movie Rating</h1>
+    <form id="ratingForm">
+      <label for="title">Movie Title:</label>
+      <input type="text" id="title" required>
+
+      <label for="poster">Poster URL (optional):</label>
+      <input type="url" id="poster" placeholder="https://example.com/poster.jpg">
+
+      <label>Ratings (0–100):</label>
+      <input type="number" id="rating1" min="0" max="100" required>
+      <input type="number" id="rating2" min="0" max="100" required>
+      <input type="number" id="rating3" min="0" max="100" required>
+
+      <button type="submit">Submit Rating</button>
+      <button type="reset">Clear Form</button>
+    </form>
+
+    <div class="card" id="result" style="display:none;">
+      <img id="movie-img" src="" alt="Movie Poster">
+      <h2 id="movie-title" style="color: orange;"></h2>
+      <p id="average"></p>
+      <p id="category"></p>
+      <div class="rating-symbols" id="symbols"></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("ratingForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      // Collect form values
+      let movieTitle = document.getElementById("title").value;
+      let movieImg = document.getElementById("poster").value || "https://via.placeholder.com/400x600.png?text=No+Image";
+
+      let rating1 = parseFloat(document.getElementById("rating1").value);
+      let rating2 = parseFloat(document.getElementById("rating2").value);
+      let rating3 = parseFloat(document.getElementById("rating3").value);
+
+      let average = (rating1 + rating2 + rating3) / 3;
+
+      // Determine category
+      let category = "";
+      let symbols = "";
+
+      if (average >= 90) {
+        category = "Smokin'";
+        symbols = "🌶️🌶️🌶️";
+      } else if (average >= 75) {
+        category = "Pretty Hot";
+        symbols = "🌶️🌶️";
+      } else if (average >= 50) {
+        category = "Mild";
+        symbols = "🌶️";
+      } else {
+        category = "Ice Cold";
+        symbols = "🧊";
+      }
+
+      // Update card
+      document.getElementById("movie-img").src = movieImg;
+      document.getElementById("movie-title").textContent = movieTitle;
+      document.getElementById("average").textContent = "Average Rating: " + average.toFixed(2) + "%";
+      document.getElementById("category").textContent = "Category: " + category;
+      document.getElementById("symbols").textContent = symbols;
+
+      // Show result
+      document.getElementById("result").style.display = "block";
+    });
+  </script>
+</body>
+</html>
